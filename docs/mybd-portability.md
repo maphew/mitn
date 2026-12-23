@@ -19,6 +19,8 @@ maintainer authority, generated state, or private session material.
 The copied `gh-body-lint` header was then reduced to remove a stale mybd bead
 reference. The retrospective playbook's Amp discovery note was updated for the
 current server-resident thread store. Other imported behavior remains intact.
+Later, `scripts/agent-sig.sh`, `scripts/gh-body-lint`, and `scripts/test-gh-body-lint`
+were retired in favor of the canonical `-o-/bin/` tools on `PATH` (commit `bee6fe6`).
 
 ## Imported and adapted
 

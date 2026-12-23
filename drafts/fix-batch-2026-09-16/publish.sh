@@ -9,7 +9,7 @@ body="$mitn/drafts/fix-batch-2026-09-16/pr-$key.md"
 branch="$(git -C "$wt" rev-parse --abbrev-ref HEAD)"
 
 [ -z "$(git -C "$wt" status --porcelain)" ] || { echo "dirty worktree: $wt" >&2; exit 1; }
-"$mitn/scripts/gh-body-lint" "$body"
+gh-body-lint "$body"
 git -C "$wt" push -u origin "$branch" 2>&1 | tail -1
 url="$(gh pr create --repo TriliumNext/Trilium --base main --head "maphew:$branch" --title "$title" --body-file "$body" | tail -1)"
 echo "$key $url" | tee -a "$mitn/drafts/fix-batch-2026-09-16/opened-prs.txt"
