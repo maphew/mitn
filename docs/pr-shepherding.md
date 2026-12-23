@@ -141,7 +141,7 @@ git -C "$trilium_root" worktree add "$mitn_root/.worktrees/trilium/<purpose>" <b
 - A small free model can run `scripts/pr-status` and the cleanup recipe
   safely. Give a code fix on a PR to a stronger model, or do it by hand: the
   changes are small and each has a focused spec.
-- Signatures come from `scripts/agent-sig.sh`. Do not publish an `unknown-*`
+- Signatures come from `agent-sig.sh` (on `PATH`, canonical in `-o-/bin/`). Do not publish an `unknown-*`
   placeholder. For text that you write yourself, no agent signature is needed.
 - Do not open more upstream PRs until this batch is resolved. 16 open PRs from
   1 contributor is already a large review load.

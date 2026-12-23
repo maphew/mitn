@@ -132,8 +132,8 @@ and target `TriliumNext/Trilium` in pull requests. Run a second model family
 over the exact diff before `gh pr create`, then reconcile whether each finding
 is a regression or pre-existing behavior.
 
-Write GitHub bodies to a file, lint with
-`"$mitn_root/scripts/gh-body-lint" <body-file>`, and pass them with
+Write GitHub bodies to a file, lint with `gh-body-lint <body-file>` (on
+`PATH`, canonical in `-o-/bin/gh-body-lint`), and pass them with
 `--body-file`. Answer why the change is needed. Preserve contributor credit
 and `Co-Authored-By` trailers.
 
@@ -167,7 +167,8 @@ Sign commits with:
 Agent-Signature: {agent_runtime}-{model}-{reasoning} on behalf of {user}
 ```
 
-Generate the exact form with `scripts/agent-sig.sh`, adding `--trailer` for a
+Generate the exact form with `agent-sig.sh` (on `PATH`, canonical in
+`-o-/bin/agent-sig.sh`), adding `--trailer` for a
 commit. Run it from Bash immediately before adding the signature; never type or
 guess it. If the output contains an `unknown-*` placeholder, do not publish or
 commit. Resolve the live metadata or stop and report the blocker.

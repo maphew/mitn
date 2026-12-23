@@ -7,7 +7,7 @@
 # artifact. Fields not supplied on the command line and not cheaply
 # auto-captured are left as a placeholder plus an HTML comment explaining
 # what belongs there - HTML comments are invisible on GitHub and excluded
-# from scripts/gh-body-lint word counts, so fill-in guidance lives there
+# from gh-body-lint word counts, so fill-in guidance lives there
 # rather than in the posted text. Review and complete the placeholders
 # before posting; this script only saves the boilerplate.
 #
@@ -85,7 +85,7 @@
 # private filesystem path into a file meant for upstream posting); an HTML
 # comment records only that the value was auto-detected.
 #
-# After writing the report, this script runs scripts/gh-body-lint on it and
+# After writing the report, this script runs gh-body-lint on it and
 # prints any complaint to stderr as a warning; it does not fail the run or
 # delete the output file, so formatting problems surface at generation time
 # without blocking a draft you plan to edit further.
@@ -303,8 +303,8 @@ report_title="${TITLE:-Untitled triage report}"
 
 echo "triage-report: wrote $OUT"
 
-if [[ -x "$SCRIPT_DIR/gh-body-lint" ]]; then
-  if ! lint_output="$("$SCRIPT_DIR/gh-body-lint" "$OUT" 2>&1)"; then
+if command -v gh-body-lint >/dev/null 2>&1; then
+  if ! lint_output="$(gh-body-lint "$OUT" 2>&1)"; then
     printf '%s: gh-body-lint flagged issues in %s:\n%s\n' "${0##*/}" "$OUT" "$lint_output" >&2
   fi
 fi
